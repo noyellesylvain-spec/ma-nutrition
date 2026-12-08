@@ -1,0 +1,42 @@
+// Valeurs nutritionnelles : table Ciqual de l'ANSES (https://ciqual.anses.fr).
+// ciqualCode, kcalPour100g, proteinesPour100g et grammesParPiece sont remplis par
+// scripts/extraire-ciqual.mjs. null = pas encore importé : ne jamais deviner.
+const i = (nom, rayon, unite = 'g') => ({ nom, ciqualCode: null, kcalPour100g: null, proteinesPour100g: null, rayon, unite, ...(unite === 'piece' ? { grammesParPiece: null } : {}) });
+
+export const INGREDIENTS = {
+  pst: i('Protéines de soja texturées (PST), sèches', 'epicerie'),
+  tofu: i('Tofu nature', 'frais'),
+  oeuf: i('Œuf', 'frais', 'piece'),
+  skyr: i('Skyr nature', 'frais'),
+  fromage_blanc: i('Fromage blanc 0 %', 'frais'),
+  lait: i('Lait demi-écrémé', 'frais'),
+  feta: i('Feta', 'frais'),
+  fromage_rape: i('Emmental râpé', 'frais'),
+  flocons_avoine: i('Flocons d’avoine', 'epicerie'),
+  pain_complet: i('Pain complet', 'epicerie'),
+  tortilla: i('Tortilla de blé', 'epicerie', 'piece'),
+  pates: i('Pâtes sèches', 'epicerie'),
+  riz: i('Riz basmati sec', 'epicerie'),
+  semoule: i('Semoule de blé sèche', 'epicerie'),
+  lentilles_corail: i('Lentilles corail sèches', 'epicerie'),
+  pois_chiches: i('Pois chiches cuits (conserve, égouttés)', 'epicerie'),
+  haricots_rouges: i('Haricots rouges cuits (conserve, égouttés)', 'epicerie'),
+  mais: i('Maïs doux (conserve, égoutté)', 'epicerie'),
+  tomates_concassees: i('Tomates concassées (conserve)', 'epicerie'),
+  thon: i('Thon au naturel (conserve, égoutté)', 'epicerie'),
+  sardines: i('Sardines à l’huile (conserve, égouttées)', 'epicerie'),
+  beurre_cacahuete: i('Beurre de cacahuète', 'epicerie'),
+  amandes: i('Amandes', 'epicerie'),
+  huile_olive: i('Huile d’olive', 'epicerie'),
+  sauce_soja: i('Sauce soja', 'epicerie'),
+  saumon: i('Saumon (pavé)', 'poissonnerie'),
+  banane: i('Banane', 'fruits-legumes', 'piece'),
+  pomme: i('Pomme', 'fruits-legumes', 'piece'),
+  oignon: i('Oignon', 'fruits-legumes'),
+  poivron: i('Poivron', 'fruits-legumes'),
+  courgette: i('Courgette', 'fruits-legumes'),
+  carottes: i('Carottes', 'fruits-legumes'),
+  champignons: i('Champignons de Paris', 'fruits-legumes'),
+  epinards: i('Épinards (surgelés)', 'surgeles'),
+  fruits_rouges: i('Fruits rouges (surgelés)', 'surgeles'),
+};
