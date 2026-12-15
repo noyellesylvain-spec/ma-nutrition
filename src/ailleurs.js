@@ -46,7 +46,7 @@ export function bilanJour(etat, date, biblio = BIBLIO_COMPLETE) {
   const cible = jour ? jour.cible : (({ kcal: k, proteinesG: p }) => ({ kcal: k, proteinesG: p }))(calculerBesoins(etat.profil, false));
   const manque = cible.proteinesG - proteinesG;
   const conseil = jour && proteinesG < cible.proteinesG * 0.9
-    ? `Il te manque environ ${Math.round(manque)} g de protéines aujourd’hui (estimation). Ajoute un skyr, du fromage blanc ou des œufs au prochain repas.`
+    ? `Il te manque environ ${Math.round(manque)} g de protéines aujourd’hui (estimation). Ajoute du fromage blanc, des œufs ou des PST au prochain repas.`
     : null;
   return { consomme: { kcal, proteinesG }, cible, conseil };
 }

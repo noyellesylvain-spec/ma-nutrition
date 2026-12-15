@@ -1,14 +1,24 @@
-// Plats composés pour estimer un repas pris ailleurs. Valeurs pour 100 g : table Ciqual (ANSES),
-// remplies par scripts/extraire-ciqual.mjs. null = pas encore importé : ne jamais deviner.
-const p = (id, nom) => ({ id, nom, ciqualCode: null, kcalPour100g: null, proteinesPour100g: null });
+// Plats composés pour estimer un repas pris ailleurs. Valeurs pour 100 g : table Ciqual (ANSES).
+// Libellés choisis parmi les plats présents dans Ciqual ; nomCiqual garde le libellé officiel.
+import { CIQUAL } from './ciqual.js';
+import { CODES_PLATS } from './ciqual-codes.js';
+
+const p = (id, nom) => {
+  const code = CODES_PLATS[id];
+  const v = CIQUAL[code];
+  return { id, nom, ciqualCode: code, nomCiqual: v?.nomCiqual ?? null, kcalPour100g: v?.kcalPour100g ?? null, proteinesPour100g: v?.proteinesPour100g ?? null };
+};
 
 export const PLATS_AILLEURS = [
-  p('pates-sauce', 'Pâtes en sauce'),
-  p('pizza', 'Pizza'),
-  p('plat-sauce-riz', 'Plat en sauce avec riz'),
-  p('salade-composee', 'Salade composée'),
-  p('quiche', 'Quiche'),
-  p('burger-vege', 'Burger végé'),
+  p('pizza', 'Pizza (type margherita)'),
+  p('quiche', 'Quiche ou tarte salée'),
+  p('lasagnes-legumes', 'Lasagnes aux légumes'),
+  p('gratin-dauphinois', 'Gratin de pommes de terre'),
   p('couscous-legumes', 'Couscous de légumes'),
-  p('raclette', 'Raclette (fromage et pommes de terre)'),
+  p('salade-pates', 'Salade de pâtes au fromage'),
+  p('taboule', 'Taboulé'),
+  p('wrap-vege', 'Wrap végétarien'),
+  p('omelette', 'Omelette garnie'),
+  p('falafel', 'Falafels'),
+  p('burger-poisson', 'Burger au poisson (fast-food)'),
 ];

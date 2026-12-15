@@ -52,3 +52,23 @@ test('echangerRepas ne change que le créneau demandé', () => {
   }
   assert.notEqual(t, s, 'la semaine d’origine n’est pas modifiée');
 });
+
+test('vraies recettes Ciqual : cibles tenues pour des profils variés', async () => {
+  const { BIBLIO } = await import('../src/nutrition.js');
+  const parIdReel = Object.fromEntries(BIBLIO.recettes.map((r) => [r.id, r]));
+  const profils = [
+    profil,
+    { ...profil, age: 40, tailleCm: 170, poidsKg: 95, activite: 'leger', proteinesGParKg: 1.6 },
+    { sexe: 'femme', age: 28, tailleCm: 165, poidsKg: 62, activite: 'leger', deficitKcal: 300, proteinesGParKg: 1.8 },
+    { ...profil, age: 25, tailleCm: 185, poidsKg: 70, activite: 'eleve', deficitKcal: 300, proteinesGParKg: 2 },
+  ];
+  for (const p of profils) {
+    const s = genererSemaine(p, seances, 42);
+    for (const j of s.jours) {
+      let k = 0, q = 0;
+      for (const r of j.repas) { const n = nutritionRecette(parIdReel[r.recetteId], r.facteurPortion); k += n.kcal; q += n.proteinesG; }
+      assert.ok(Math.abs(k - j.cible.kcal) <= j.cible.kcal * 0.1, `${p.poidsKg} kg : kcal ${k} vs ${j.cible.kcal}`);
+      assert.ok(q >= j.cible.proteinesG * 0.9, `${p.poidsKg} kg : protéines ${q} vs ${j.cible.proteinesG}`);
+    }
+  }
+});

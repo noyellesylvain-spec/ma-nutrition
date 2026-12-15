@@ -51,7 +51,8 @@ test('conseil protéines si le total du jour passe sous 90 % de la cible', () =>
   assert.match(b.conseil, /protéines/);
 });
 
-test('la liste des plats couvre les cas courants', () => {
+test('la liste des plats couvre les cas courants, avec valeurs Ciqual', () => {
+  for (const p of PLATS_AILLEURS) assert.ok(p.ciqualCode && p.kcalPour100g > 0 && p.proteinesPour100g >= 0, p.id);
   const noms = PLATS_AILLEURS.map((p) => p.id);
-  for (const id of ['pates-sauce', 'pizza', 'plat-sauce-riz', 'salade-composee', 'quiche', 'burger-vege', 'couscous-legumes', 'raclette']) assert.ok(noms.includes(id), id);
+  for (const id of ['pizza', 'quiche', 'lasagnes-legumes', 'gratin-dauphinois', 'couscous-legumes', 'salade-pates', 'taboule', 'wrap-vege', 'omelette', 'falafel']) assert.ok(noms.includes(id), id);
 });
